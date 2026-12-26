@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<title>Para ti ✦ 26 de diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noche: #050816;
+    --indigo: #0d1236;
+    --oro: #f5d78e;
+    --oro2: #d9a94a;
+    --luna: #fff6dc;
+    --rosa: #ffb3c7;
+    --texto: #eeeaf8;
+    --script: 'Pinyon Script', 'Brush Script MT', cursive;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--serif); color: var(--texto);
+    background:
+      radial-gradient(ellipse at 50% -8%, rgba(70,60,160,.55), transparent 58%),
+      linear-gradient(180deg, #050816 0%, #0b1030 45%, #170f35 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body.bloqueado { overflow: hidden; height: 100svh; }
+
+  #cielo, #fuegos { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #cielo { z-index: 0; }
+  #fuegos { z-index: 55; }
+
+  /* ---------- Puerta (luna) ---------- */
+  #puerta {
+    position: fixed; inset: 0; z-index: 100; cursor: pointer; padding: 24px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+    background: radial-gradient(ellipse at 50% 35%, #1d1a55 0%, #070a24 62%, #03050f 100%);
+    transition: opacity 1.4s ease, visibility 1.4s;
+  }
+  #puerta.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+  .luna {
+    position: relative; width: min(54vw, 220px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fffdf2 0%, #f8e9b8 55%, #dcc784 100%);
+    box-shadow: 0 0 50px 14px rgba(255,236,170,.38), 0 0 150px 60px rgba(255,236,170,.14);
+    animation: respira 3.4s ease-in-out infinite;
+  }
+  .luna::before, .luna::after { content: ''; position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(190,165,100,.35), rgba(190,165,100,.08)); }
+  .luna::before { width: 22%; height: 22%; left: 56%; top: 24%; }
+  .luna::after { width: 14%; height: 14%; left: 28%; top: 58%; }
+  @keyframes respira { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  #puerta h1 { font-family: var(--script); font-weight: 400; font-size: clamp(2.4rem, 10vw, 3.6rem); color: var(--oro); text-shadow: 0 0 22px rgba(245,215,142,.5); }
+  #puerta p { font-style: italic; color: var(--rosa); letter-spacing: .05em; margin-top: -22px; animation: parpadeo 2.2s ease-in-out infinite; }
+  @keyframes parpadeo { 50% { opacity: .35; } }
+
+  #mus {
+    position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(245,215,142,.55);
+    background: rgba(5,8,22,.7); color: var(--oro); font-size: 1.3rem; cursor: pointer;
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+  }
+  #mus.visible { display: flex; }
+  #mus.mute { opacity: .55; text-decoration: line-through; }
+
+  section { position: relative; z-index: 2; }
+  .rev { opacity: 0; transform: translateY(32px); transition: opacity 1.3s ease, transform 1.3s ease; }
+  .rev.visible { opacity: 1; transform: none; }
+
+  /* ---------- Portada ---------- */
+  #portada {
+    min-height: 100svh; padding: 80px 24px; text-align: center; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .luna-fondo {
+    position: absolute; top: 7svh; right: -60px; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fffdf2, #f3e2aa 60%, #d7c07c);
+    box-shadow: 0 0 60px 20px rgba(255,236,170,.25), 0 0 160px 70px rgba(255,236,170,.1);
+    opacity: .9; z-index: 0;
+  }
+  #portada > *:not(.luna-fondo) { position: relative; z-index: 2; }
+  .fecha { font-size: .95rem; letter-spacing: .5em; color: var(--rosa); margin-bottom: 30px; text-indent: .5em; }
+  .titulo {
+    font-family: var(--script); font-weight: 400; line-height: 1.18;
+    font-size: clamp(2.7rem, 12vw, 4.8rem); max-width: 640px;
+    background: linear-gradient(100deg, #d9a94a 10%, #fff3c4 32%, #f5d78e 48%, #d9a94a 62%, #fff3c4 82%, #d9a94a);
+    background-size: 230% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brillo 7s linear infinite; filter: drop-shadow(0 2px 16px rgba(245,215,142,.3));
+    padding: 6px 6px 14px;
+  }
+  @keyframes brillo { to { background-position: -230% 0; } }
+  .desliza { margin-top: 38px; font-style: italic; color: var(--rosa); letter-spacing: .08em; }
+  .flecha { position: absolute !important; bottom: 26px; left: 50%; transform: translateX(-50%); color: var(--oro); font-size: 1.8rem; text-decoration: none; animation: rebote 1.9s infinite; }
+  @keyframes rebote { 50% { transform: translate(-50%, 10px); } }
+
+  /* ---------- Carta ---------- */
+  #carta { padding: 40px 0 60px; }
+  #texto { max-width: 540px; margin: 0 auto; padding: 0 24px; text-align: left; }
+  #texto p { font-size: clamp(1.15rem, 4.1vw, 1.32rem); line-height: 1.85; margin-bottom: 1.35em; color: var(--texto); }
+  #texto p.q {
+    text-align: center; font-style: italic; color: var(--oro);
+    font-size: clamp(1.28rem, 4.8vw, 1.55rem); line-height: 1.6; margin: 2.4em -4px;
+    padding: 1.9em .4em; position: relative; text-shadow: 0 0 22px rgba(245,215,142,.25);
+  }
+  #texto p.q::before, #texto p.q::after { content: '✦'; position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; color: var(--oro2); font-size: .9rem; }
+  #texto p.q::before { top: 0; }
+  #texto p.q::after { bottom: 0; }
+  #texto p.solo { text-align: center; font-size: clamp(1.5rem, 5.5vw, 1.9rem); font-style: italic; color: var(--rosa); margin: 1.2em 0; }
+  #texto p.cierre { font-style: italic; }
+  .sale { text-align: center; margin-top: 3.4em; }
+  .sale .carino { font-style: italic; font-size: 1.2rem; color: var(--rosa); }
+  .sale .nombre { font-family: var(--script); font-size: clamp(2rem, 7.6vw, 2.8rem); line-height: 1.3; color: var(--oro); margin-top: .5em; text-shadow: 0 0 24px rgba(245,215,142,.4); }
+
+  /* Fotos colgantes */
+  .foto { margin: 3.2em 4% 3.6em auto; width: min(74vw, 300px); }
+  .foto.izq { margin-left: 4%; margin-right: auto; }
+  .colgada { position: relative; transform-origin: 50% -22px; animation: balanceo 6s ease-in-out infinite; cursor: zoom-in; }
+  .foto.izq .colgada { animation-duration: 7.2s; animation-delay: -2s; }
+  @keyframes balanceo { 0%,100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+  .colgada::before { content: ''; position: absolute; top: -17px; left: 50%; transform: translateX(-50%); width: 15px; height: 30px; border-radius: 4px; background: linear-gradient(90deg, #c99a56, #e6bf86, #c99a56); box-shadow: 0 2px 6px rgba(0,0,0,.5); z-index: 2; }
+  .colgada img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #fff8ef; padding: 9px 9px 36px; border-radius: 3px; box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 40px rgba(245,215,142,.12); }
+  .colgada::after { content: '✦'; position: absolute; bottom: 9px; right: 14px; color: #b8863a; font-size: .95rem; }
+  #lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(3,5,15,.94); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  #lightbox.abierta { display: flex; }
+  #lightbox img { max-width: 100%; max-height: 92svh; border-radius: 6px; box-shadow: 0 0 50px rgba(245,215,142,.25); }
+
+  /* ---------- Pregunta ---------- */
+  #pregunta { min-height: 100svh; padding: 80px 24px 110px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .puente { font-style: italic; color: var(--rosa); font-size: 1.2rem; max-width: 380px; line-height: 1.6; margin-bottom: 26px; }
+  #pregunta h2 {
+    font-family: var(--script); font-weight: 400; line-height: 1.2; max-width: 600px;
+    font-size: clamp(2.7rem, 12vw, 4.8rem); color: var(--oro);
+    text-shadow: 0 0 30px rgba(245,215,142,.55), 0 0 70px rgba(245,215,142,.25);
+    margin-bottom: 44px;
+  }
+  .botones { display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 90px; }
+  button.b { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; border: 0; border-radius: 40px; padding: 15px 38px; cursor: pointer; transition: transform .35s ease; }
+  #si { background: linear-gradient(135deg, #fff0b8, #f5d78e 50%, #d9a94a); color: #2a1a05; box-shadow: 0 0 30px rgba(245,215,142,.6); animation: pulsa 1.7s ease-in-out infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 52px rgba(245,215,142,.95); } }
+  #no { background: rgba(255,255,255,.14); color: var(--texto); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(4px); z-index: 70; transition: left .35s ease, top .35s ease; }
+  #respuesta { display: none; max-width: 500px; }
+  #respuesta .grande { font-family: var(--script); font-size: clamp(3rem, 14vw, 5rem); color: var(--oro); line-height: 1.1; text-shadow: 0 0 30px rgba(245,215,142,.6); }
+  #respuesta .dia { margin: 18px 0; letter-spacing: .45em; text-indent: .45em; color: var(--rosa); }
+  #respuesta p { font-size: 1.28rem; line-height: 1.75; margin-bottom: 14px; }
+  #respuesta .firma { font-family: var(--script); font-size: clamp(1.9rem, 7vw, 2.6rem); color: var(--oro); margin-top: 20px; line-height: 1.3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="bloqueado">
+
+<canvas id="cielo"></canvas>
+<canvas id="fuegos"></canvas>
+
+<div id="puerta" role="button" aria-label="Abrir">
+  <div class="luna"></div>
+  <h1>Toca la luna</h1>
+  <p>hay algo para ti esta noche…</p>
+</div>
+
+<button id="mus" aria-label="Música">♪</button>
+
+<main>
+  <section id="portada">
+    <div class="luna-fondo"></div>
+    <div class="fecha rev" id="fecha"></div>
+    <h1 class="titulo rev" id="titulo" style="transition-delay:.5s"></h1>
+    <div class="desliza rev" style="transition-delay:1.2s">desliza despacito</div>
+    <a class="flecha" href="#carta">⌄</a>
+  </section>
+
+  <section id="carta">
+    <div id="texto"></div>
+  </section>
+
+  <section id="pregunta">
+    <p class="puente rev">Y ahora, la pregunta que llevo guardada en el pecho…</p>
+    <h2 class="rev" id="pregunta-texto"></h2>
+    <div class="botones rev" id="botones">
+      <button class="b" id="si">Sí 🤎</button>
+      <button class="b" id="no">No</button>
+    </div>
+    <div id="respuesta">
+      <div class="grande">Dijiste que sí</div>
+      <div class="dia" id="dia"></div>
+      <p id="resp-texto"></p>
+      <div class="firma" id="resp-firma"></div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox"><img alt=""></div>
+<audio id="musica" loop preload="auto"></audio>
+
+<script>
+/* ============================================================
+   ✏️ AQUÍ ESTÁ TODO EL CONTENIDO (cambia solo esta parte)
+   ============================================================ */
+const CONFIG = {
+  fecha: "26 · 12 · 2026",
+  titulo: "Para la mujer que quiero en todos mis mañanas…",
+  pregunta: "¿Me permites ser tu novio?",
+  musica: "cancion.mp3",
+  fotos: ["fotos/1.jpg","fotos/2.jpg","fotos/3.jpg","fotos/4.jpg","fotos/5.jpg","fotos/6.jpg","fotos/7.jpg","fotos/8.jpg"],
+
+  // p = párrafo | q = frase destacada | f = foto (sigue el orden de "fotos") | s = despedida
+  carta: [
+    ["p", "Si estás leyendo esto, quiero pedirte que te tomes unos minutos, que leas cada palabra despacito y que recuerdes algo: detrás de estas letras hay un corazón que tiene muchísimas cosas bonitas que decirte."],
+    ["p", "A veces me pongo a pensar en lo curioso que es el destino. Uno camina por la vida sin saber cuándo va a encontrarse con alguien que, sin hacer demasiado ruido, comienza a convertirse en una de las razones más bonitas de sus sonrisas."],
+    ["solo", "Y entonces llegaste tú."],
+    ["f"],
+    ["p", "Llegaste con tu manera de ser, con tu sonrisa, con esos pequeños detalles que te hacen tan especial. Y quizás no te imaginas lo bonito que es para mí poder coincidir contigo en este mundo tan grande."],
+    ["p", "Quisiera que pudieras verte por un instante a través de mis ojos, no para que encuentres perfección, sino para que entiendas lo mucho que vales. Para que sepas que admiro tu esencia, que me encanta descubrir cada pedacito de tu personalidad y que hay algo en ti que hace que mis días tengan un significado diferente."],
+    ["f"],
+    ["q", "Si algún día dudas de lo importante que eres, vuelve a estas palabras: hay alguien que agradece profundamente que existas y que la vida le haya permitido conocerte."],
+    ["p", "No sé cómo serán todos nuestros amaneceres, ni cuántas aventuras nos esperan, ni qué sorpresas nos tendrá preparada la vida. Pero hay algo que sí quisiera: que tengamos la oportunidad de descubrirlo juntos."],
+    ["p", "Quiero que algún día tengamos tantos recuerdos que no sepamos por cuál comenzar a contar nuestra historia. Que nos riamos recordando nuestras primeras conversaciones, nuestras primeras salidas, nuestras ocurrencias y hasta esos momentos en los que no sabíamos qué decir, pero simplemente disfrutábamos estar juntos."],
+    ["f"],
+    ["p", "Quiero que tengamos sueños que nos hagan mirar al cielo y metas que nos hagan trabajar con los pies en la tierra. Que nos apoyemos, que crezcamos, que celebremos nuestros logros y que nunca dejemos de admirarnos."],
+    ["p", "Y cuando la vida no sea tan bonita, quiero que recordemos por qué decidimos comenzar. Que nunca nos falten el respeto, la paciencia, la comunicación y esas ganas de cuidar lo que estamos construyendo."],
+    ["p", "No quiero que pierdas tu esencia por estar conmigo. Al contrario, quiero verte crecer, cumplir tus sueños, alcanzar todo aquello que alguna vez imaginaste y saber que tienes a alguien que se alegra sinceramente por cada paso que das."],
+    ["f"],
+    ["p", "Porque amar también es eso: querer ver feliz a la otra persona, incluso en aquellos sueños en los que uno no es el protagonista."],
+    ["p", "Y si Dios nos permite caminar por muchos años juntos, quisiera que un día podamos mirar nuestras vidas y descubrir que aquel comienzo tan sencillo terminó convirtiéndose en una historia llena de momentos inolvidables."],
+    ["p", "Quiero que sepas que no necesitas hacer cosas extraordinarias para hacerme feliz. A veces bastará con una conversación contigo, una mirada, una sonrisa o simplemente saber que estás bien."],
+    ["f"],
+    ["q", "Si pudiera pedirle algo a la vida, no le pediría una historia sin dificultades; le pediría un corazón con el que valga la pena atravesar cada capítulo. Y hoy, ese corazón es el tuyo."],
+    ["p", "Gracias por permitirme conocerte, por cada sonrisa, por cada momento y por hacer que este 26 de diciembre tenga un significado tan especial."],
+    ["p", "No sé si existen las casualidades o si Dios tiene maneras misteriosas de cruzar nuestros caminos, pero sí sé que conocerte es algo que quiero agradecer."],
+    ["f"],
+    ["p", "Y quiero terminar diciéndote algo que quizás no alcance a expresar todo lo que siento:"],
+    ["q", "No quiero que seas solamente la mujer que un día me hizo sentir mariposas; quiero que seas la mujer con la que aprenda que el amor también se construye, se cuida, se respeta y se elige."],
+    ["p", "Que nunca nos falten motivos para volver a mirarnos con ilusión."],
+    ["p", "Que nunca se nos olvide cómo comenzó todo."],
+    ["p", "Y que, pase lo que pase con el tiempo, siempre podamos decir que nos dimos la oportunidad de vivir algo verdaderamente bonito."],
+    ["f"],
+    ["q", "Si algún día vuelves a abrir este mensaje, quiero que recuerdes que hubo un 26 de diciembre en el que mi corazón te eligió con toda la ilusión del mundo."],
+    ["s", "Con muchísimo cariño,", "El hombre que hoy comienza a soñar un futuro contigo. 🤎"]
+  ],
+
+  respuestaTexto: "Gracias por dejarme comenzar esta historia contigo. Hoy el amor empieza a construirse, a cuidarse, a respetarse y a elegirse.",
+  respuestaFirma: "El hombre que hoy comienza a soñar un futuro contigo. 🤎"
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Textos ---------- */
+$('fecha').textContent = CONFIG.fecha;
+$('titulo').textContent = CONFIG.titulo;
+$('pregunta-texto').textContent = CONFIG.pregunta;
+$('dia').textContent = CONFIG.fecha;
+$('resp-texto').textContent = CONFIG.respuestaTexto;
+$('resp-firma').textContent = CONFIG.respuestaFirma;
+
+/* ---------- Carta con fotos colgantes ---------- */
+(function carta() {
+  const cont = $('texto');
+  let fi = 0;
+  CONFIG.carta.forEach(b => {
+    let el;
+    if (b[0] === 'f') {
+      const src = CONFIG.fotos[fi++];
+      if (!src) return;
+      el = document.createElement('figure');
+      el.className = 'foto rev' + (fi % 2 ? '' : ' izq');
+      const c = document.createElement('div'); c.className = 'colgada';
+      const im = new Image(); im.src = src; im.alt = 'Recuerdo ' + fi;
+      c.appendChild(im); el.appendChild(c);
+      c.addEventListener('click', () => { const lb = $('lightbox'); lb.querySelector('img').src = src; lb.classList.add('abierta'); });
+    } else if (b[0] === 's') {
+      el = document.createElement('div'); el.className = 'sale rev';
+      const a = document.createElement('div'); a.className = 'carino'; a.textContent = b[1];
+      const n = document.createElement('div'); n.className = 'nombre'; n.textContent = b[2];
+      el.append(a, n);
+    } else {
+      el = document.createElement('p'); el.className = 'rev' + (b[0] === 'q' ? ' q' : b[0] === 'solo' ? ' solo' : '');
+      el.textContent = b[1];
+    }
+    cont.appendChild(el);
+  });
+  $('lightbox').addEventListener('click', () => $('lightbox').classList.remove('abierta'));
+})();
+
+/* ---------- Aparecer al hacer scroll ---------- */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('section:not(#portada) .rev').forEach(el => obs.observe(el));
+
+/* ---------- Cielo: estrellas, estrellas fugaces y farolitos ---------- */
+const cielo = $('cielo'), cc = cielo.getContext('2d');
+const fuegos = $('fuegos'), cf = fuegos.getContext('2d');
+let W, H, DPR, estrellas = [], linternas = [], fugaces = [], noche = false, MAXL = 8;
+function medir() {
+  DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  [[cielo, cc], [fuegos, cf]].forEach(([c, x]) => { c.width = W * DPR; c.height = H * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0); });
+  const n = W < 600 ? 95 : 170;
+  estrellas = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, a: Math.random() * .55 + .3, v: Math.random() * .025 + .006, p: Math.random() * 6.28 }));
+  MAXL = reduce ? 3 : (W < 600 ? 6 : 10);
+}
+medir(); addEventListener('resize', medir);
+
+function nuevaLinterna(inicio) {
+  return { x: Math.random() * W, y: inicio ? Math.random() * H : H + 50, s: 11 + Math.random() * 15, v: .22 + Math.random() * .42, p: Math.random() * 6.28, a: .5 + Math.random() * .4 };
+}
+function dibujarLinterna(l) {
+  const g = cc.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.s * 2.6);
+  g.addColorStop(0, `rgba(255,196,100,${l.a * .8})`); g.addColorStop(1, 'rgba(255,150,50,0)');
+  cc.fillStyle = g; cc.beginPath(); cc.arc(l.x, l.y, l.s * 2.6, 0, 6.2832); cc.fill();
+  cc.fillStyle = `rgba(255,178,80,${l.a})`;
+  cc.beginPath(); cc.moveTo(l.x - l.s * .42, l.y + l.s * .55); cc.lineTo(l.x - l.s * .55, l.y - l.s * .35);
+  cc.quadraticCurveTo(l.x, l.y - l.s * .9, l.x + l.s * .55, l.y - l.s * .35); cc.lineTo(l.x + l.s * .42, l.y + l.s * .55); cc.closePath(); cc.fill();
+  cc.fillStyle = `rgba(255,240,190,${l.a * .9})`; cc.beginPath(); cc.arc(l.x, l.y + l.s * .3, l.s * .18, 0, 6.2832); cc.fill();
+}
+function cieloFrame() {
+  cc.clearRect(0, 0, W, H);
+  for (const s of estrellas) {
+    s.p += s.v;
+    cc.fillStyle = `rgba(255,255,255,${(s.a * (.55 + .45 * Math.sin(s.p))).toFixed(3)})`;
+    cc.beginPath(); cc.arc(s.x, s.y, s.r, 0, 6.2832); cc.fill();
+  }
+  if (noche) {
+    if (linternas.length < MAXL && Math.random() < .02) linternas.push(nuevaLinterna(false));
+    for (let i = linternas.length - 1; i >= 0; i--) {
+      const l = linternas[i]; l.y -= l.v; l.p += .012; l.x += Math.sin(l.p) * .35;
+      if (l.y < -60) { linternas.splice(i, 1); continue; }
+      dibujarLinterna(l);
+    }
+    if (!reduce && Math.random() < .004) fugaces.push({ x: W * (.35 + Math.random() * .65), y: Math.random() * H * .4, vx: -10, vy: 5, vida: 1 });
+  }
+  for (let i = fugaces.length - 1; i >= 0; i--) {
+    const f = fugaces[i]; f.x += f.vx; f.y += f.vy; f.vida -= .022;
+    if (f.vida <= 0) { fugaces.splice(i, 1); continue; }
+    const g = cc.createLinearGradient(f.x, f.y, f.x - f.vx * 9, f.y - f.vy * 9);
+    g.addColorStop(0, `rgba(255,255,255,${f.vida})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    cc.strokeStyle = g; cc.lineWidth = 2; cc.beginPath(); cc.moveTo(f.x, f.y); cc.lineTo(f.x - f.vx * 9, f.y - f.vy * 9); cc.stroke();
+  }
+  requestAnimationFrame(cieloFrame);
+}
+requestAnimationFrame(cieloFrame);
+
+/* ---------- Fuegos artificiales ---------- */
+const chispas = [];
+const COLORES = ['#f5d78e', '#ffb3c7', '#ffffff', '#ff9fbd', '#ffd27a', '#b9c8ff', '#ffe9a8'];
+function estallido(x, y, n = 80) {
+  const c1 = COLORES[(Math.random() * COLORES.length) | 0], c2 = COLORES[(Math.random() * COLORES.length) | 0];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.2832, v = 1.5 + Math.random() * 5.2;
+    chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, c: i % 2 ? c1 : c2, r: 1.2 + Math.random() * 1.8 });
+  }
+}
+function fuegosFrame() {
+  cf.globalCompositeOperation = 'destination-out'; cf.fillStyle = 'rgba(0,0,0,.2)'; cf.fillRect(0, 0, W, H);
+  cf.globalCompositeOperation = 'source-over';
+  for (let i = chispas.length - 1; i >= 0; i--) {
+    const p = chispas[i]; p.vx *= .985; p.vy = p.vy * .985 + .06; p.x += p.vx; p.y += p.vy; p.vida -= .011;
+    if (p.vida <= 0) { chispas.splice(i, 1); continue; }
+    cf.globalAlpha = Math.min(1, p.vida * 1.4); cf.fillStyle = p.c;
+    cf.beginPath(); cf.arc(p.x, p.y, p.r, 0, 6.2832); cf.fill();
+  }
+  cf.globalAlpha = 1;
+  requestAnimationFrame(fuegosFrame);
+}
+requestAnimationFrame(fuegosFrame);
+
+/* ---------- Música ---------- */
+const audio = $('musica'), btnMus = $('mus');
+let sonando = false;
+function ponerMusica(on) {
+  if (!CONFIG.musica) return;
+  if (on) audio.play().then(() => { sonando = true; btnMus.classList.remove('mute'); }).catch(() => {});
+  else { audio.pause(); sonando = false; btnMus.classList.add('mute'); }
+}
+btnMus.addEventListener('click', () => ponerMusica(!sonando));
+
+/* ---------- Puerta ---------- */
+$('puerta').addEventListener('click', () => {
+  $('puerta').classList.add('oculta');
+  document.body.classList.remove('bloqueado');
+  noche = true;
+  for (let i = 0; i < Math.ceil(MAXL / 2); i++) linternas.push(nuevaLinterna(true));
+  if (CONFIG.musica) { audio.src = CONFIG.musica; audio.volume = .7; btnMus.classList.add('visible'); ponerMusica(true); }
+  setTimeout(() => document.querySelectorAll('#portada .rev').forEach(el => el.classList.add('visible')), 300);
+});
+
+/* ---------- La pregunta ---------- */
+const si = $('si'), no = $('no');
+const frasesNo = ['No', '¿Segura? 🥺', 'Piénsalo bien…', 'Mira el botón de al lado 👉', 'Anda, di que sí 🤎'];
+let intentos = 0;
+function huir(e) {
+  if (e) e.preventDefault();
+  intentos++;
+  no.textContent = frasesNo[Math.min(intentos, frasesNo.length - 1)];
+  no.style.position = 'fixed';
+  const w = no.offsetWidth, h = no.offsetHeight;
+  no.style.left = (10 + Math.random() * Math.max(10, W - w - 20)) + 'px';
+  no.style.top = (10 + Math.random() * Math.max(10, H - h - 20)) + 'px';
+  si.style.transform = `scale(${Math.min(1 + intentos * .13, 1.75)})`;
+}
+no.addEventListener('mouseenter', huir);
+no.addEventListener('touchstart', huir, { passive: false });
+no.addEventListener('click', huir);
+
+si.addEventListener('click', () => {
+  $('botones').style.display = 'none'; no.style.display = 'none';
+  document.querySelector('.puente').style.display = 'none';
+  $('pregunta-texto').style.display = 'none';
+  const r = $('respuesta'); r.style.display = 'block';
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  let n = 0;
+  const lanzar = () => {
+    estallido(W * (.15 + Math.random() * .7), H * (.12 + Math.random() * .45), 90);
+    n++; if (n < 26) setTimeout(lanzar, 380 + Math.random() * 260);
+    else setInterval(() => estallido(W * (.15 + Math.random() * .7), H * (.12 + Math.random() * .4), 70), 2600);
+  };
+  lanzar();
+});
+</script>
+</body>
+</html>
